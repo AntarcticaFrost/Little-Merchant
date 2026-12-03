@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Little Merchant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HOST VIEW ================= -->
+<div id="hostView" class="host" hidden>
+  <header class="hbar">
+    <div class="brand"><span class="lamp">🏮</span><span class="brand-name" id="hTitle">Little Merchant</span></div>
+    <div class="roombox">
+      <span class="lbl" data-i18n="room">ROOM</span>
+      <span class="code" id="hCode">-----</span>
+      <button class="mini" id="qrBtn">▦ QR</button>
+    </div>
+    <div class="daybox"><span id="hDay">Day 0/15</span></div>
+    <div class="timerbox">
+      <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+        <circle class="ring-fg" id="hRing" cx="22" cy="22" r="18"></circle>
+      </svg>
+      <span id="hTimer">60s</span>
+    </div>
+    <div class="langs">
+      <button data-lang="en">EN</button>
+      <button data-lang="tr">TR</button>
+      <button data-lang="ru">RU</button>
+      <button data-lang="zh">中文</button>
+    </div>
+    <div class="acts">
+      <button class="btn primary" id="startBtn" data-i18n="startGame">Start Game</button>
+      <button class="btn" id="nextBtn" data-i18n="forceNext">Force Next Day</button>
+      <button class="btn ghost" id="restartBtn" data-i18n="restart">Restart</button>
+    </div>
+  </header>
+
+  <main class="hmain">
+    <aside class="hleft">
+      <div class="phead">
+        <span data-i18n="leaderboard">Leaderboard</span>
+        <span id="lbCount"></span>
+      </div>
+      <div class="lb-list" id="lbList"></div>
+    </aside>
+
+    <section class="hright">
+      <div class="phead">
+        <span><span>👁 </span><span data-i18n="watching">Watching</span><span>: </span></span>
+        <b id="watchName">—</b>
+        <span class="lock" id="lockTag"></span>
+      </div>
+      <div class="mirror-wrap" id="mirrorWrap">
+        <div class="mirror-phone" id="mirrorPhone"></div>
+      </div>
+      <div class="phead">
+        <span><span data-i18n="playersLabel">PLAYERS</span><span> </span><b id="pCount">0/30</b></span>
+        <span class="dim" id="joinHint" style="text-transform:none;letter-spacing:0;color:#7c7c86"></span>
+      </div>
+      <div class="pp-grid" id="ppGrid"></div>
+      <div class="hfoot"><span id="httpNote">Open over http(s) — file:// breaks the WebRTC connection.</span></div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= PLAYER VIEW ================= -->
+<div id="playerView" class="client" hidden>
+  <div class="shell" id="shell">
+    <div id="pscreen" class="screen"></div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="overlay" class="overlay" hidden>
+    <div class="ov-card">
+      <div class="ov-msg" id="ovMsg"></div>
+      <button class="btn primary" id="ovBtn" data-act="reload">↻ Retry</button>
+    </div>
+  </div>
+
+  <!-- phone language sheet (players can pick their own language) -->
+  <div id="langSheet" class="langsheet" hidden>
+    <div class="ls-card">
+      <div class="ls-title" id="lsTitle">Language</div>
+      <div class="ls-row" id="lsRow"></div>
+      <button class="btn ghost ls-close" id="lsClose"><span>✕</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BOOT / QR ================= -->
+<div id="boot" class="boot">
+  <div class="boot-card">
+    <div class="spinner big" id="bootSpin"></div>
+    <div class="msg" id="bootMsg">Connecting…</div>
+    <button class="btn primary" id="bootBtn" style="margin:18px auto 0;padding:10px 18px" hidden>↻ Retry</button>
+  </div>
+</div>
+
+<div id="qrModal" class="modal" hidden>
+  <div class="modal-card">
+    <h3 id="qrTitle">Scan to join</h3>
+    <div class="sub" id="qrSub"></div>
+    <div class="qr-box" id="qrBox"></div>
+    <div class="join-url" id="joinURL"></div>
+    <button class="btn ghost modal-close" id="qrClose">✕ Close</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
